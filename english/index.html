@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="島の3つのステージで、英語を聞いて絵をえらぼう。小学5年生向けの英語ゲーム。">
+  <meta name="theme-color" content="#fffaf0">
+  <title>イングリッシュ・クエスト</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>イングリッシュ・クエスト</span>
+    </a>
+    <span class="grade">小学5年生</span>
+  </header>
+  <main id="app"></main>
+  <noscript>遊ぶには JavaScript をオンにしてください。</noscript>
+
+  <template id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 tabindex="-1">英語で<br>島めぐり</h1>
+        <p class="hero-description">英語を聞いて、合う絵をえらぼう。<br class="desktop-only"> 3つのステージで星をあつめよう！</p>
+        <button class="primary start" type="button">ぼうけんをはじめる</button>
+      </div>
+      <div class="island-scene" aria-hidden="true">
+        <span class="sun"></span>
+        <span class="cloud cloud-one"></span>
+        <span class="cloud cloud-two"></span>
+        <span class="wave wave-one"></span>
+        <span class="wave wave-two"></span>
+        <span class="wave wave-three"></span>
+        <span class="island"></span>
+        <span class="palm">🌴</span>
+        <div class="market">
+          <div class="market-roof"></div>
+          <div class="market-sign" lang="en">FRUIT SHOP</div>
+          <div class="market-counter">🍎 🍌 🍊</div>
+        </div>
+        <span class="sparkle">✦</span>
+      </div>
+    </section>
+    <section class="stage-section" aria-labelledby="stage-heading">
+      <h2 id="stage-heading">ステージをえらぶ</h2>
+      <div class="stage-grid"></div>
+    </section>
+  </template>
+
+  <template id="stage-card">
+    <article class="stage-card">
+      <span class="stage-icon" aria-hidden="true"></span>
+      <h3></h3>
+      <p class="example" lang="en"></p>
+      <p class="record"></p>
+      <button class="secondary" type="button"></button>
+    </article>
+  </template>
+
+  <template id="play">
+    <section class="panel play">
+      <div class="play-top">
+        <button class="back secondary" type="button">島にもどる</button>
+        <p class="stage-label"></p>
+        <span class="star-count" role="img"></span>
+      </div>
+      <div class="progress-track"><progress max="5"></progress><span class="question-number"></span></div>
+      <div class="order">
+        <p class="order-label"><span aria-hidden="true">💬</span> <span class="prompt-label"></span></p>
+        <h1 tabindex="-1"></h1>
+        <div class="order-actions">
+          <button class="primary listen" type="button"><span aria-hidden="true">▶</span> <span class="listen-label"></span></button>
+          <button class="secondary listen-slow" type="button">ゆっくり聞く</button>
+          <button class="secondary transcript-button" type="button" aria-expanded="false" aria-controls="order-text">英文を見る</button>
+        </div>
+        <p id="order-text" class="order-text" lang="en" hidden></p>
+      </div>
+      <div class="choices" aria-label="絵をえらぶ" role="group"></div>
+      <p class="feedback" role="status"></p>
+      <button class="primary next" type="button" hidden>つぎの問題</button>
+    </section>
+  </template>
+
+  <template id="result">
+    <section class="panel result">
+      <div class="result-stars" aria-hidden="true">✦ ★ ✦</div>
+      <p class="stage-label"></p>
+      <h1 tabindex="-1">ステージクリア！</h1>
+      <p>5つの英文をクリアしたよ。</p>
+      <div class="scoreboard">
+        <div>あつめた星<strong class="result-score"></strong></div>
+        <div>一回で正解<strong class="result-first"></strong></div>
+      </div>
+      <p class="result-record"></p>
+      <div class="result-actions">
+        <button class="primary start" type="button">もう一度あそぶ</button>
+        <button class="secondary back" type="button">島にもどる</button>
+      </div>
+    </section>
+  </template>
+</body>
+</html>
