@@ -6,8 +6,8 @@
   <meta name="description" content="島の3つのステージで、英語を聞いて絵をえらぼう。小学5年生向けの英語ゲーム。">
   <meta name="theme-color" content="#fffaf0">
   <title>イングリッシュ・クエスト</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./main.mjs"></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script type="module" src="./main.mjs?v=2"></script>
 </head>
 <body>
   <header class="site-header">
@@ -46,6 +46,11 @@
     </section>
     <section class="stage-section" aria-labelledby="stage-heading">
       <h2 id="stage-heading">ステージをえらぶ</h2>
+      <fieldset class="difficulty">
+        <legend>むずかしさ</legend>
+        <label><input type="radio" name="difficulty" value="challenge"> チャレンジ（2つえらぶ）</label>
+        <label><input type="radio" name="difficulty" value="basic"> 基本（1つえらぶ）</label>
+      </fieldset>
       <div class="stage-grid"></div>
     </section>
   </template>
@@ -79,6 +84,10 @@
         <p id="order-text" class="order-text" lang="en" hidden></p>
       </div>
       <div class="choices" aria-label="絵をえらぶ" role="group"></div>
+      <div class="selection-controls" hidden>
+        <p class="selection-count" role="status"></p>
+        <button class="primary check-selection" type="button" disabled>答えあわせ</button>
+      </div>
       <p class="feedback" role="status"></p>
       <button class="primary next" type="button" hidden>つぎの問題</button>
     </section>

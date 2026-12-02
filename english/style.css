@@ -110,6 +110,10 @@ h1 { margin: .68rem 0 .9rem; font-size: clamp(2rem, 5vw, 3.85rem); line-height: 
 
 .stage-section { margin-top: 1.65rem; }
 .stage-section h2 { margin: 0 0 .75rem; font-size: 1.25rem; }
+.difficulty { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; padding: .25rem 0 .9rem; margin: 0; border: 0; }
+.difficulty legend { padding: 0; font-weight: 750; color: var(--muted); }
+.difficulty label { display: inline-flex; align-items: center; min-height: 2.5rem; cursor: pointer; }
+.difficulty input { accent-color: var(--green); width: 1.15rem; height: 1.15rem; margin: 0 .4rem 0 0; }
 .stage-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .stage-card {
   display: grid;
@@ -145,10 +149,15 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 1rem; }
 .order-actions, .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; }
 .order-text { margin: 1rem 0 0; font: 800 clamp(1.28rem, 4vw, 1.8rem)/1.35 system-ui, sans-serif; }
 .choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; margin-top: .9rem; }
+.choices.challenge-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .fruit { min-height: 5.9rem; font-size: clamp(2.2rem, 7vw, 3.5rem); background: #fff6df; border: 2px solid #ecd8aa; border-bottom-width: 4px; border-radius: .9rem; }
 .fruit:not(:disabled):not(.tried):hover { background: #ffedb5; border-color: #c38c37; }
 .fruit.tried { background: #f8eee4; border-color: #d1a890; }
 .fruit.chosen { background: #d3eed9; border-color: #4e9672; }
+.fruit[aria-pressed="true"], .fruit[aria-pressed="true"]:not(:disabled):hover { background: #d3eed9; border-color: var(--green); }
+.selection-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem; margin-top: .9rem; }
+.selection-count { margin: 0; font-weight: 750; color: var(--muted); }
+.check-selection:disabled { opacity: .6; box-shadow: none; }
 .feedback { min-height: 1.7rem; margin: .75rem 0; text-align: center; font-weight: 750; color: var(--muted); }
 .feedback.retry { color: #87420b; }
 .feedback.correct { color: var(--deep-green); }

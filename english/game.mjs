@@ -50,6 +50,18 @@ export function sentenceFor(stage, item) {
   return `${stage.prefix} ${item.phrase}.`;
 }
 
+export function challengeQuestions(stage) {
+  return stage.items.map((first, index) => {
+    const second = stage.items[(index + 3) % stage.items.length];
+    return {
+      targets: [first, second],
+      audioId: `pair-${first.id}`,
+      order: `${stage.prefix} ${first.phrase} and ${second.phrase}.`,
+      translation: `${first.japanese}と${second.japanese}${stage.suffix}`,
+    };
+  });
+}
+
 function shuffled(items, random) {
   const copy = [...items];
   for (let index = copy.length - 1; index > 0; index--) {
@@ -59,21 +71,29 @@ function shuffled(items, random) {
   return copy;
 }
 
-export function createRound(random = Math.random, stage = stages[0]) {
-  const questions = shuffled(stage.items, random).slice(0, 5).map(target => {
-    const distractors = shuffled(stage.items.filter(option => option !== target), random).slice(0, 3);
+export function createRound(random = Math.random, stage = stages[0], difficulty = 'basic') {
+  const challenge = difficulty === 'challenge';
+  const deck = challenge ? challengeQuestions(stage) : stage.items.map(target => ({
+    targets: [target], audioId: target.id, order: sentenceFor(stage, target),
+    translation: target.japanese + stage.suffix,
+  }));
+  const questions = shuffled(deck, random).slice(0, 5).map(question => {
+    const distractors = shuffled(stage.items.filter(option => !question.targets.includes(option)), random);
     return {
-      target, order: sentenceFor(stage, target), translation: target.japanese + stage.suffix,
-      options: shuffled([target, ...distractors], random),
+      ...question,
+      options: shuffled([...question.targets, ...distractors.slice(0, challenge ? 4 : 3)], random),
     };
   });
-  return { stage, questions, index: 0, stars: 0, firstTry: 0, solved: false, missed: false };
+  return { stage, difficulty, questions, index: 0, stars: 0, firstTry: 0, solved: false, missed: false };
 }
 
-export function answer(round, id) {
+export function answer(round, selection) {
   const question = round.questions[round.index];
-  if (round.solved || !question || !question.options.some(option => option.id === id)) return 'ignored';
-  if (id !== question.target.id) {
+  const ids = Array.isArray(selection) ? selection : [selection];
+  if (round.solved || !question || ids.length !== question.targets.length ||
+      new Set(ids).size !== ids.length ||
+      !ids.every(id => question.options.some(option => option.id === id))) return 'ignored';
+  if (!question.targets.every(target => ids.includes(target.id))) {
     round.missed = true;
     return 'retry';
   }
@@ -91,9 +111,13 @@ export function advance(round) {
   return true;
 }
 
-export function readProgress(storage, stage = stages[0]) {
+function progressKey(stage, difficulty) {
+  return difficulty === 'challenge' ? stage.progressKey + '.challenge' : stage.progressKey;
+}
+
+export function readProgress(storage, stage = stages[0], difficulty = 'basic') {
   try {
-    const progress = JSON.parse(storage.getItem(stage.progressKey));
+    const progress = JSON.parse(storage.getItem(progressKey(stage, difficulty)));
     if (Number.isSafeInteger(progress?.clears) && progress.clears >= 0 &&
         Number.isInteger(progress.best) && progress.best >= 0 && progress.best <= 5) return progress;
   } catch {
@@ -102,11 +126,11 @@ export function readProgress(storage, stage = stages[0]) {
   return { clears: 0, best: 0 };
 }
 
-export function recordClear(storage, score, stage = stages[0]) {
-  const previous = readProgress(storage, stage);
+export function recordClear(storage, score, stage = stages[0], difficulty = 'basic') {
+  const previous = readProgress(storage, stage, difficulty);
   const progress = { clears: previous.clears + 1, best: Math.max(previous.best, score) };
   try {
-    storage.setItem(stage.progressKey, JSON.stringify(progress));
+    storage.setItem(progressKey(stage, difficulty), JSON.stringify(progress));
     return progress;
   } catch {
     return null;
